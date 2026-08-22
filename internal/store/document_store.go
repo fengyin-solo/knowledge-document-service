@@ -47,16 +47,6 @@ func (s *MemoryStore) DeleteDocument(id string) error {
 	if _, ok := s.documents[id]; !ok {
 		return ErrNotFound
 	}
-	for _, v := range s.versions {
-		if v.DocumentID == id {
-			delete(s.versions, v.ID)
-		}
-	}
-	for _, c := range s.comments {
-		if c.DocumentID == id {
-			delete(s.comments, c.ID)
-		}
-	}
 	delete(s.documents, id)
 	return nil
 }
