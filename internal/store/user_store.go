@@ -68,11 +68,6 @@ func (s *MemoryStore) DeleteUser(id string) error {
 	if _, ok := s.users[id]; !ok {
 		return ErrNotFound
 	}
-	for _, d := range s.documents {
-		if d.AuthorID == id {
-			return ErrConflict
-		}
-	}
 	delete(s.users, id)
 	return nil
 }
