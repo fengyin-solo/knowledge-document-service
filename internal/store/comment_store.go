@@ -47,11 +47,6 @@ func (s *MemoryStore) DeleteComment(id string) error {
 	if _, ok := s.comments[id]; !ok {
 		return ErrNotFound
 	}
-	for _, c := range s.comments {
-		if c.ParentID == id {
-			c.ParentID = ""
-		}
-	}
 	delete(s.comments, id)
 	return nil
 }
