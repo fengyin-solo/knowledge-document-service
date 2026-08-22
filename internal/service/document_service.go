@@ -82,7 +82,7 @@ func (s *Service) UpdateDocument(id string, input model.Document) (*model.Docume
 			ID:         idgen.Hex(),
 			DocumentID: d.ID,
 			VersionNo:  s.nextVersionNo(d.ID),
-			Content:    d.Content,
+			Content:    input.Content,
 			ChangeNote: "更新文档内容",
 			AuthorID:   d.AuthorID,
 			CreatedAt:  time.Now(),
